@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ApiInterface;
+using Model;
+using System;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
 using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
-using Model;
-using ApiInterface;
 
 namespace AdiLeviWPFLearn2DriveProject.Pages
 {
@@ -21,58 +13,139 @@ namespace AdiLeviWPFLearn2DriveProject.Pages
     public partial class LoginPage : Page
     {
         ApiService service = new ApiService();
+
+        // תבניות Regex לבדיקות וזיהוי תפקיד
+        private static readonly Regex EmailRegex =
+            new Regex(@"^[\w.-]+@[\w.-]+\.[a-zA-Z]{3}$", RegexOptions.Compiled);
+
+        private static readonly Regex PasswordRegex =
+            new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$", RegexOptions.Compiled);
+
         public LoginPage()
         {
             InitializeComponent();
         }
 
-        public async void Login_Click(object sender, RoutedEventArgs e)
+        private async void Login_Click(object sender, RoutedEventArgs e)
         {
-            string email = txtEmail.Text.Trim();
-            string pass = txtPassword.Password;
+            HideError();
 
-            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(pass))
+            string email = txtEmail.Text.Trim();
+            string password = txtPassword.Password.Trim();
+
+            if (string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(password))
             {
-                MessageBox.Show("נא למלא אימייל וסיסמה", "שגיאה", MessageBoxButton.OK, MessageBoxImage.Warning);
+                ShowError("יש להזין אימייל וסיסמה");
                 return;
             }
 
-            await CheckLog(email, pass);
-        }
+            if (!EmailRegex.IsMatch(email))
+            {
+                ShowError("כתובת האימייל אינה תקינה");
+                return;
+            }
 
-        public async Task CheckLog(string email, string pass)
-        {
+            if (!PasswordRegex.IsMatch(password))
+            {
+                ShowError("הסיסמה חייבת להכיל לפחות 6 תווים: אות גדולה, אות קטנה וספרה");
+                return;
+            }
+
+            Login.IsEnabled = false;
+
             try
             {
-                PersonList list = await service.GetAllPerson();
+                PersonList people = await service.GetAllPerson();
 
-                Person p = list.Find(x =>x.Email.Equals(email, StringComparison.OrdinalIgnoreCase) && x.Pass == pass);
+                Person foundPerson = FindPerson(people, email, password);
 
-                if (p != null)
+                if (foundPerson == null)
                 {
-                    MessageBox.Show($"שלום {p.FirstName} {p.LastName}, התחברת בהצלחה!", "התחברות", MessageBoxButton.OK, MessageBoxImage.Information);
-
-                    // 3. ניווט לדף הבית (או לפי סוג משתמש: תלמיד / מורה)
-                    // אם יש לך משתנה סטטי לשמירת המשתמש המחובר, שמור אותו כאן, למשל:
-                    // App.CurrentUser = p;
-
-                    // דוגמה לניווט לדף הבא ב-WPF:
-                    // NavigationService?.Navigate(new HomePage(p));
+                    ShowError("האימייל או הסיסמה שגויים");
+                    return;
                 }
-                else
-                {
-                    MessageBox.Show("אימייל או סיסמה שגויים", "שגיאת התחברות", MessageBoxButton.OK, MessageBoxImage.Error);
-                }
+
+                ShowSuccess("שלום " + foundPerson.FirstName + " " + foundPerson.LastName + ", התחברת בהצלחה!");
+                //NavigateByRole(foundPerson);
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"אירעה שגיאה בחיבור לשרת: {ex.Message}", "שגיאה", MessageBoxButton.OK, MessageBoxImage.Error);
+                ShowError("שגיאה בחיבור לשרת: " + ex.Message);
+            }
+            finally
+            {
+                Login.IsEnabled = true;
             }
         }
 
+        private Person FindPerson(PersonList people, string email, string password)
+        {
+            if (people == null)
+            {
+                return null;
+            }
+
+            foreach (Person person in people)
+            {
+                if (person.Email != null &&
+                    person.Email.Trim().Equals(email, StringComparison.OrdinalIgnoreCase) &&
+                    person.Pass == password)
+                {
+                    return person;
+                }
+            }
+
+            return null;
+        }
+
+        //private void NavigateByRole(Person person)
+        //{
+        //    if (NavigationService == null || person == null)
+        //    {
+        //        return;
+        //    }
+
+        //    string role = DetectRoleByRegex(person.Email);
+
+        //    if (role == "מורה")
+        //    {
+        //        NavigationService.Navigate(new TeacherHomePage(person));
+        //    }
+        //    else
+        //    {
+        //        NavigationService.Navigate(new StudentHomePage(person));
+        //    }
+        //}
+
         private void Register_Click(object sender, RoutedEventArgs e)
         {
-           
+            NavigationService.Navigate(new RegisterPage());
+        }
+
+        private void ShowError(string message)
+        {
+            txtMessage.Text = message;
+            txtMessage.Foreground = Brushes.LightCoral;
+            txtMessage.Visibility = Visibility.Visible;
+        }
+
+        private void ShowSuccess(string message)
+        {
+            txtMessage.Text = message;
+            txtMessage.Foreground = Brushes.LightGreen;
+            txtMessage.Visibility = Visibility.Visible;
+        }
+
+        private void HideError()
+        {
+            txtMessage.Text = "";
+            txtMessage.Visibility = Visibility.Collapsed;
+        }
+
+        private void FillMe(object sender, RoutedEventArgs e)
+        {
+            txtEmail.Text = "SapirLevi25@gmail.com";
+            txtPassword.Password = "Sapir@Levi25";
         }
     }
 }

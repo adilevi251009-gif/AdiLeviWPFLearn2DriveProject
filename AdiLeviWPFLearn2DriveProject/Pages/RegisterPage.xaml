@@ -1,0 +1,326 @@
+﻿<Page x:Class="AdiLeviWPFLearn2DriveProject.Pages.RegisterPage"
+xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:AdiLeviWPFLearn2DriveProject.Pages"
+      mc:Ignorable="d" 
+      d:DesignHeight="450" d:DesignWidth="800"
+      Title="RegisterPage">
+
+    <Grid>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.08*"/>
+            <ColumnDefinition Width="0.92*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- צד שמאל - תמונת רקע וכותרות -->
+        <Grid Grid.Column="0" Background="#14243B">
+
+            <Image Source="/Images/HomePageBackgroundNew.jpeg"
+                   Stretch="UniformToFill"
+                   Opacity="0.65"/>
+
+            <Grid Background="#660C1729">
+
+                <DockPanel Margin="40">
+
+                    <!-- לוגו -->
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
+                        <TextBlock Text="L2D"
+                                   Foreground="#B5CCF3"
+                                   FontSize="30"
+                                   FontWeight="Bold"
+                                   VerticalAlignment="Center"/>
+
+                        <StackPanel Margin="12,0,0,0">
+                            <TextBlock Text="Learn2Drive"
+                                       Foreground="White"
+                                       FontSize="25"
+                                       FontWeight="SemiBold"/>
+                            <TextBlock Text="לימוד נהיגה"
+                                       HorizontalAlignment="Center"
+                                       Foreground="#A0ADBF"
+                                       FontSize="15"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- כותרת מרכזית -->
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="מצטרפים היום"
+                                   Foreground="White"
+                                   FontSize="58"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"/>
+                        <TextBlock Text="מתחילים לנהוג"
+                                   Foreground="#B5CCF3"
+                                   FontSize="58"
+                                   FontWeight="SemiBold"
+                                   TextAlignment="Center"/>
+                    </StackPanel>
+
+                </DockPanel>
+
+            </Grid>
+
+        </Grid>
+
+        <!-- צד ימין - מסך הרשמה -->
+        <Grid Grid.Column="1"
+              Background="#0C1729"
+              FlowDirection="RightToLeft">
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- כותרת עליונה -->
+            <StackPanel Grid.Row="0" Margin="40,28,40,14">
+                <TextBlock Text="יצירת חשבון חדש"
+                           HorizontalAlignment="Center"
+                           Foreground="White"
+                           FontSize="34"
+                           FontWeight="SemiBold"
+                           TextAlignment="Center"/>
+                <TextBlock Text="מלאו את הפרטים כדי להצטרף ל Learn2Drive"
+                           HorizontalAlignment="Center"
+                           Foreground="#A0ADBF"
+                           FontSize="17"
+                           Margin="0,8,0,0"
+                           TextAlignment="Center"/>
+            </StackPanel>
+
+            <!-- אזור הרשמה -->
+            <Grid Grid.Row="1"
+                  Background="#14243B"
+                  Margin="35,0,35,14">
+
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="30,22,30,22" VerticalAlignment="Center">
+
+                        <!-- שם פרטי ושם משפחה -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <Label Content="שם פרטי"
+                                       HorizontalAlignment="Left"
+                                       Foreground="#DCE5F2"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       HorizontalContentAlignment="Right"
+                                       Padding="0,0,0,6"/>
+                                <TextBox x:Name="txtFirstName"
+                                         Height="42"
+                                         FontSize="15"
+                                         Padding="10,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#1A2A40"
+                                         Foreground="White"
+                                         BorderBrush="#526781"
+                                         BorderThickness="1"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <Label Content="שם משפחה"
+                                       HorizontalAlignment="Left"
+                                       Foreground="#DCE5F2"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       HorizontalContentAlignment="Right"
+                                       Padding="0,0,0,6"/>
+                                <TextBox x:Name="txtLastName"
+                                         Height="42"
+                                         FontSize="15"
+                                         Padding="10,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#1A2A40"
+                                         Foreground="White"
+                                         BorderBrush="#526781"
+                                         BorderThickness="1"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- טלפון -->
+                        <Label Content="מספר טלפון"
+                               HorizontalAlignment="Left"
+                               Foreground="#DCE5F2"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalContentAlignment="Right"
+                               Margin="0,16,0,0"
+                               Padding="0,0,0,6"/>
+                        <TextBox x:Name="txtPhone"
+                                 Height="42"
+                                 FontSize="15"
+                                 Padding="10,0"
+                                 VerticalContentAlignment="Center"
+                                 Background="#1A2A40"
+                                 Foreground="White"
+                                 BorderBrush="#526781"
+                                 BorderThickness="1"
+                                 FlowDirection="LeftToRight"/>
+
+                        <!-- אימייל -->
+                        <Label Content="כתובת אימייל"
+                               HorizontalAlignment="Left"
+                               Foreground="#DCE5F2"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalContentAlignment="Right"
+                               Margin="0,16,0,0"
+                               Padding="0,0,0,6"/>
+                        <TextBox x:Name="txtEmail"
+                                 Height="42"
+                                 FontSize="15"
+                                 Padding="10,0"
+                                 VerticalContentAlignment="Center"
+                                 Background="#1A2A40"
+                                 Foreground="White"
+                                 BorderBrush="#526781"
+                                 BorderThickness="1"
+                                 FlowDirection="LeftToRight"/>
+
+                        <!-- סיסמה ואימות סיסמה -->
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <Label Content="סיסמה"
+                                       HorizontalAlignment="Left"
+                                       Foreground="#DCE5F2"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       HorizontalContentAlignment="Right"
+                                       Padding="0,0,0,6"/>
+                                <PasswordBox x:Name="txtPassword"
+                                             Height="42"
+                                             FontSize="15"
+                                             Padding="10,0"
+                                             VerticalContentAlignment="Center"
+                                             Background="#1A2A40"
+                                             Foreground="White"
+                                             BorderBrush="#526781"
+                                             BorderThickness="1"
+                                             FlowDirection="LeftToRight"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <Label Content="אימות סיסמה"
+                                       HorizontalAlignment="Left"
+                                       Foreground="#DCE5F2"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       HorizontalContentAlignment="Right"
+                                       Padding="0,0,0,6"/>
+                                <PasswordBox x:Name="txtConfirmPassword"
+                                             Height="42"
+                                             FontSize="15"
+                                             Padding="10,0"
+                                             VerticalContentAlignment="Center"
+                                             Background="#1A2A40"
+                                             Foreground="White"
+                                             BorderBrush="#526781"
+                                             BorderThickness="1"
+                                             FlowDirection="LeftToRight"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <!-- בחירת סוג משתמש -->
+                        <Label Content="אני נרשם/ת בתור"
+                               HorizontalAlignment="Left"
+                               Foreground="#DCE5F2"
+                               FontSize="14"
+                               FontWeight="SemiBold"
+                               HorizontalContentAlignment="Right"
+                               Margin="0,16,0,0"
+                               Padding="0,0,0,8"/>
+
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                            <RadioButton x:Name="rbTeacher"
+                                         Content="מורה נהיגה"
+                                         GroupName="UserRole"
+                                         Foreground="White"
+                                         FontSize="15"
+                                         Margin="0,0,28,0"
+                                         Cursor="Hand"/>
+                            <RadioButton x:Name="rbStudent"
+                                          Content="תלמיד/ה"
+                                          GroupName="UserRole"
+                                          IsChecked="True"
+                                          Foreground="White"
+                                          FontSize="15"
+                                          Cursor="Hand"/>
+                        </StackPanel>
+
+                        <!-- כפתור הרשמה -->
+                        <Button x:Name="btnRegister"
+                                Content="יצירת חשבון"
+                                Height="48"
+                                Background="#B5CCF3"
+                                Foreground="#102039"
+                                FontSize="19"
+                                FontWeight="SemiBold"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Margin="0,24,0,0"
+                                Click="Register_Click"/>
+
+                        <!-- טקסט וכפתור חזרה להתחברות -->
+                        <TextBlock Text="כבר יש לכם חשבון?"
+                                   Foreground="#A0ADBF"
+                                   FontSize="14"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,18,0,10"/>
+
+                        <Button x:Name="btnBackToLogin"
+                                Content="חזרה להתחברות"
+                                Height="44"
+                                Background="#243852"
+                                Foreground="White"
+                                FontSize="18"
+                                BorderBrush="#8299BC"
+                                BorderThickness="1"
+                                Cursor="Hand"
+                                Click="BackToLogin_Click"/>
+
+                        <!-- הודעת שגיאה או הצלחה מתחת לכפתור -->
+                        <TextBlock x:Name="txtMessage"
+                                   Foreground="#FF6B6B"
+                                   FontSize="15"
+                                   FontWeight="SemiBold"
+                                   TextWrapping="Wrap"
+                                   HorizontalAlignment="Center"
+                                   TextAlignment="Center"
+                                   Margin="0,40,0,0"
+                                   Visibility="Collapsed"/>
+
+                    </StackPanel>
+                </ScrollViewer>
+
+            </Grid>
+
+            <!-- תחתית המסך -->
+            <StackPanel Grid.Row="2" Margin="20,4,20,16">
+                <TextBlock Text="© 2026 Learn2Drive"
+                           Foreground="#65748A"
+                           FontSize="10"
+                           HorizontalAlignment="Center"/>
+            </StackPanel>
+
+        </Grid>
+
+    </Grid>
+
+</Page>

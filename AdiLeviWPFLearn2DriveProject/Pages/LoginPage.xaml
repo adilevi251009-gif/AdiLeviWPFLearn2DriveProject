@@ -30,19 +30,19 @@
                     <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
                         <TextBlock Text="L2D"
                                    Foreground="#B5CCF3"
-                                   FontSize="23"
+                                   FontSize="30"
                                    FontWeight="Bold"
                                    VerticalAlignment="Center"/>
 
                         <StackPanel Margin="12,0,0,0">
                             <TextBlock Text="Learn2Drive"
                                        Foreground="White"
-                                       FontSize="20"
+                                       FontSize="25"
                                        FontWeight="SemiBold"/>
                             <TextBlock Text="לימוד נהיגה"
                                        HorizontalAlignment="Center"
                                        Foreground="#A0ADBF"
-                                       FontSize="10"/>
+                                       FontSize="15"/>
                         </StackPanel>
                     </StackPanel>
 
@@ -50,17 +50,17 @@
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
                         <TextBlock Text="הדרך שלך"
                                    Foreground="White"
-                                   FontSize="38"
+                                   FontSize="60"
                                    FontWeight="SemiBold"
                                    TextAlignment="Center"/>
                         <TextBlock Text="מתחילה כאן"
                                    Foreground="#B5CCF3"
-                                   FontSize="38"
+                                   FontSize="60"
                                    FontWeight="SemiBold"
                                    TextAlignment="Center"/>
                         <TextBlock Text="לומדים • מתרגלים • נוהגים בביטחון"
                                    Foreground="#D0D9E8"
-                                   FontSize="15"
+                                   FontSize="30"
                                    Margin="0,20,0,0"
                                    TextAlignment="Center"/>
                     </StackPanel>
@@ -87,13 +87,13 @@
                 <TextBlock Text="ברוכים הבאים"
                            HorizontalAlignment="Center"
                            Foreground="White"
-                           FontSize="29"
+                           FontSize="35"
                            FontWeight="SemiBold"
                            TextAlignment="Center"/>
-                <TextBlock Text="שמחים לראות אתכם ב־Learn2Drive"
+                <TextBlock Text="שמחים לראות אתכם בLearn2Drive"
                            HorizontalAlignment="Center"
                            Foreground="#A0ADBF"
-                           FontSize="13"
+                           FontSize="20"
                            Margin="0,10,0,0"
                            TextAlignment="Center"/>
             </StackPanel>
@@ -103,35 +103,36 @@
                   Background="#14243B"
                   Margin="35,0,35,20">
 
-                <StackPanel Margin="30,0,30,0" VerticalAlignment="Center">
+                <StackPanel Margin="30,60,30,0" VerticalAlignment="Top">
 
                     <!-- כותרת התחברות -->
                     <TextBlock Text="התחברות לחשבון"
                                HorizontalAlignment="Left"
                                Foreground="White"
-                               FontSize="22"
+                               FontSize="25"
+                               Margin="0,0,0,10"
                                FontWeight="SemiBold"
                                TextAlignment="Right"
                                Height="29"/>
                     <TextBlock Text="הזינו את הפרטים שלכם כדי להמשיך"
                                HorizontalAlignment="Left"
                                Foreground="#A0ADBF"
-                               FontSize="12"
-                               Margin="0,10,0,28"
+                               FontSize="15"
+                               Margin="0,10,0,30"
                                TextAlignment="Right"/>
 
                     <!-- אימייל -->
                     <Label Content="כתובת אימייל"
                            HorizontalAlignment="Left"
                            Foreground="#DCE5F2"
-                           FontSize="13"
+                           FontSize="15"
                            FontWeight="SemiBold"
                            HorizontalContentAlignment="Right"
-                           Padding="0,0,0,8"/>
+                           Padding="0,0,0,10"/>
 
                     <TextBox x:Name="txtEmail"
                              Height="45"
-                             FontSize="14"
+                             FontSize="15"
                              Padding="10"
                              Background="#1A2A40"
                              Foreground="White"
@@ -143,15 +144,15 @@
                     <Label Content="סיסמה"
                            HorizontalAlignment="Left"
                            Foreground="#DCE5F2"
-                           FontSize="13"
+                           FontSize="15"
                            FontWeight="SemiBold"
                            HorizontalContentAlignment="Right"
-                           Margin="0,20,0,8"
-                           Padding="0"/>
+                           Margin="0,20,0,0"
+                           Padding="0,0,0,10"/>
 
                     <PasswordBox x:Name="txtPassword"
                                  Height="45"
-                                 FontSize="14"
+                                 FontSize="15"
                                  Padding="10"
                                  Background="#1A2A40"
                                  Foreground="White"
@@ -159,21 +160,11 @@
                                  BorderThickness="1"
                                  FlowDirection="LeftToRight"/>
 
-                    <!-- הודעת שגיאה מתחת לסיסמה -->
-                    <TextBlock x:Name="txtMessage"
-                               Foreground="#FF6B6B"
-                               FontSize="12"
-                               FontWeight="SemiBold"
-                               TextWrapping="Wrap"
-                               HorizontalAlignment="Left"
-                               Margin="0,6,0,0"
-                               Visibility="Collapsed"/>
-
                     <!-- זכור אותי -->
                     <CheckBox Content="זכור אותי"
                               Foreground="#A0ADBF"
-                              FontSize="12"
-                              Margin="0,18,0,0"
+                              FontSize="15"
+                              Margin="0,25,0,0"
                               HorizontalAlignment="Left"/>
 
                     <!-- כפתור התחברות -->
@@ -182,17 +173,17 @@
                             Height="50"
                             Background="#B5CCF3"
                             Foreground="#102039"
-                            FontSize="16"
+                            FontSize="20"
                             FontWeight="SemiBold"
                             BorderThickness="0"
                             Cursor="Hand"
-                            Margin="0,28,0,0"
+                            Margin="0,60,0,0"
                             Click="Login_Click"/>
 
                     <!-- טקסט הרשמה -->
                     <TextBlock Text="עדיין אין לכם חשבון?"
                                Foreground="#A0ADBF"
-                               FontSize="12"
+                               FontSize="15"
                                HorizontalAlignment="Center"
                                Margin="0,25,0,15"/>
 
@@ -202,11 +193,21 @@
                             Height="48"
                             Background="#243852"
                             Foreground="White"
-                            FontSize="15"
+                            FontSize="20"
                             BorderBrush="#8299BC"
                             BorderThickness="1"
                             Cursor="Hand"
                             Click="Register_Click"/>
+
+                    <!-- הודעת שגיאה מתחת לסיסמה -->
+                    <TextBlock x:Name="txtMessage"
+                           Foreground="#FF6B6B"
+                           FontSize="15"
+                           FontWeight="SemiBold"
+                           TextWrapping="Wrap"
+                           HorizontalAlignment="Center"
+                           Margin="0,60,0,0"
+                           Visibility="Collapsed"/>
 
                 </StackPanel>
 
@@ -219,6 +220,15 @@
                            FontSize="10"
                            HorizontalAlignment="Center"
                            Margin="0,8,0,0"/>
+                
+                
+                <Button Content="מילוי אוטומטי"
+                     Foreground="#65748A"
+                        Background="Transparent"
+                     FontSize="10"
+                        Click="FillMe"
+                      HorizontalAlignment="Center"
+                     Margin="0,8,0,0"/>
             </StackPanel>
 
         </Grid>
