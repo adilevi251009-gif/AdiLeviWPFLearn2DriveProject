@@ -16,7 +16,7 @@ namespace AdiLeviWPFLearn2DriveProject.Pages
 
         // תבניות Regex לבדיקות וזיהוי תפקיד
         private static readonly Regex EmailRegex =
-            new Regex(@"^[\w.-]+@[\w.-]+\.[a-zA-Z]{3}$", RegexOptions.Compiled);
+            new Regex(@"^[\w.-]+@[\w.-]+\.[a-zA-Z]{3,}$", RegexOptions.Compiled);
 
         private static readonly Regex PasswordRegex =
             new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$", RegexOptions.Compiled);
@@ -105,13 +105,15 @@ namespace AdiLeviWPFLearn2DriveProject.Pages
         //        return;
         //    }
 
-        //    string role = DetectRoleByRegex(person.Email);
-
-        //    if (role == "מורה")
+        //    if (person.Role == "Admin") // מנהל
+        //    {
+        //        NavigationService.Navigate(new AdminHomePage(person));
+        //    }
+        //    else if (person.Role == "Teacher") // מורה
         //    {
         //        NavigationService.Navigate(new TeacherHomePage(person));
         //    }
-        //    else
+        //    else // ברירת המחדל היא תלמיד
         //    {
         //        NavigationService.Navigate(new StudentHomePage(person));
         //    }

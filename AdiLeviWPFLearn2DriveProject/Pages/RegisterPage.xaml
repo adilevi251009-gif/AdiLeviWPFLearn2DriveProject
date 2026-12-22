@@ -148,25 +148,53 @@ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                             </StackPanel>
                         </Grid>
 
-                        <!-- טלפון -->
-                        <Label Content="מספר טלפון"
-                               HorizontalAlignment="Left"
-                               Foreground="#DCE5F2"
-                               FontSize="14"
-                               FontWeight="SemiBold"
-                               HorizontalContentAlignment="Right"
-                               Margin="0,16,0,0"
-                               Padding="0,0,0,6"/>
-                        <TextBox x:Name="txtPhone"
-                                 Height="42"
-                                 FontSize="15"
-                                 Padding="10,0"
-                                 VerticalContentAlignment="Center"
-                                 Background="#1A2A40"
-                                 Foreground="White"
-                                 BorderBrush="#526781"
-                                 BorderThickness="1"
-                                 FlowDirection="LeftToRight"/>
+                        <!-- טלפון ותאריך לידה -->
+                        <Grid Margin="0,16,0,0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="14"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <Label Content="מספר טלפון"
+                                       HorizontalAlignment="Left"
+                                       Foreground="#DCE5F2"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       HorizontalContentAlignment="Right"
+                                       Padding="0,0,0,6"/>
+                                <TextBox x:Name="txtPhoneNumber"
+                                         Height="42"
+                                         FontSize="15"
+                                         Padding="10,0"
+                                         VerticalContentAlignment="Center"
+                                         Background="#1A2A40"
+                                         Foreground="White"
+                                         BorderBrush="#526781"
+                                         BorderThickness="1"
+                                         FlowDirection="LeftToRight"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <Label Content="תאריך לידה"
+                                       HorizontalAlignment="Left"
+                                       Foreground="#DCE5F2"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       HorizontalContentAlignment="Right"
+                                       Padding="0,0,0,6"/>
+                                <DatePicker x:Name="dpBirthDate"
+                                            Height="42"
+                                            FontSize="15"
+                                            VerticalContentAlignment="Center"
+                                            Background="#DCE5F2"
+                                            Foreground="#102039"
+                                            BorderBrush="#526781"
+                                            BorderThickness="1"
+                                            FlowDirection="LeftToRight"/>
+                            </StackPanel>
+                        </Grid>
 
                         <!-- אימייל -->
                         <Label Content="כתובת אימייל"
@@ -237,33 +265,6 @@ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                             </StackPanel>
                         </Grid>
 
-                        <!-- בחירת סוג משתמש -->
-                        <Label Content="אני נרשם/ת בתור"
-                               HorizontalAlignment="Left"
-                               Foreground="#DCE5F2"
-                               FontSize="14"
-                               FontWeight="SemiBold"
-                               HorizontalContentAlignment="Right"
-                               Margin="0,16,0,0"
-                               Padding="0,0,0,8"/>
-
-                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
-                            <RadioButton x:Name="rbTeacher"
-                                         Content="מורה נהיגה"
-                                         GroupName="UserRole"
-                                         Foreground="White"
-                                         FontSize="15"
-                                         Margin="0,0,28,0"
-                                         Cursor="Hand"/>
-                            <RadioButton x:Name="rbStudent"
-                                          Content="תלמיד/ה"
-                                          GroupName="UserRole"
-                                          IsChecked="True"
-                                          Foreground="White"
-                                          FontSize="15"
-                                          Cursor="Hand"/>
-                        </StackPanel>
-
                         <!-- כפתור הרשמה -->
                         <Button x:Name="btnRegister"
                                 Content="יצירת חשבון"
@@ -303,7 +304,7 @@ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                                    TextWrapping="Wrap"
                                    HorizontalAlignment="Center"
                                    TextAlignment="Center"
-                                   Margin="0,40,0,0"
+                                   Margin="0,20,0,0"
                                    Visibility="Collapsed"/>
 
                     </StackPanel>
