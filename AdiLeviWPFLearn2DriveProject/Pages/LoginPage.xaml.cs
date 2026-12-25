@@ -6,20 +6,17 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media;
 using System.Windows.Navigation;
+using System.Threading.Tasks;
 
 namespace AdiLeviWPFLearn2DriveProject.Pages
 {
-
     public partial class LoginPage : Page
     {
         ApiService service = new ApiService();
 
-        // תבניות Regex לבדיקות וזיהוי תפקיד
-        private static readonly Regex EmailRegex =
-            new Regex(@"^[\w.-]+@[\w.-]+\.[a-zA-Z]{3,}$", RegexOptions.Compiled);
+        private static readonly Regex EmailRegex =new Regex(@"^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$", RegexOptions.Compiled);
 
-        private static readonly Regex PasswordRegex =
-            new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$", RegexOptions.Compiled);
+        private static readonly Regex PasswordRegex =new Regex(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}$", RegexOptions.Compiled);
 
         public LoginPage()
         {
@@ -66,7 +63,7 @@ namespace AdiLeviWPFLearn2DriveProject.Pages
                 }
 
                 ShowSuccess("שלום " + foundPerson.FirstName + " " + foundPerson.LastName + ", התחברת בהצלחה!");
-                //NavigateByRole(foundPerson);
+                await NavigateByRole(foundPerson);
             }
             catch (Exception ex)
             {
@@ -118,6 +115,31 @@ namespace AdiLeviWPFLearn2DriveProject.Pages
         //        NavigationService.Navigate(new StudentHomePage(person));
         //    }
         //}
+        private async Task NavigateByRole(Person person)
+        {
+            if (NavigationService == null || person == null)
+            {
+                return;
+            }
+
+            TeacherList teachers = await service.GetAllTeacher();
+            Teacher foundTeacher = teachers?.Find(t => t.Id == person.Id);
+            if (foundTeacher != null)
+            {
+
+                NavigationService.Navigate(new TeacherHomePage(foundTeacher));
+                return;
+            }
+
+            StudentList students = await service.GetAllStudent();
+            Student foundStudent = students?.Find(s => s.Id == person.Id);
+            if (foundStudent != null)
+            {
+                NavigationService.Navigate(new StudentHomePage(foundStudent));
+                return;
+            }      
+            NavigationService.Navigate(new ManagerHomePage(person));
+        }
 
         private void Register_Click(object sender, RoutedEventArgs e)
         {
