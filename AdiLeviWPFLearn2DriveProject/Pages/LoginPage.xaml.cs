@@ -136,7 +136,7 @@ namespace AdiLeviWPFLearn2DriveProject.Pages
             if (foundStudent != null)
             {
                 NavigationService.Navigate(new StudentHomePage(foundStudent));
-                return;
+ 
             }      
             NavigationService.Navigate(new ManagerHomePage(person));
         }

@@ -157,12 +157,14 @@ namespace AdiLeviWPFLearn2DriveProject.Pages
 
                 newStudent.Id = insertedId;
 
-                ShowSuccess("שלום " + newStudent.FirstName + " " + newStudent.LastName + ", נרשמת בהצלחה!");
-
-                //if (NavigationService != null)
-                //{
-                //    NavigationService.Navigate(new StudentHomePage(newStudent));
-                //}
+                if (NavigationService != null)
+                {
+                    NavigationService.Navigate(new StudentHomePage(newStudent));
+                }
+                else
+                {
+                    ShowSuccess("שלום " + newStudent.FirstName + " " + newStudent.LastName + ", נרשמת בהצלחה!");
+                }      
             }
             catch (Exception ex)
             {
