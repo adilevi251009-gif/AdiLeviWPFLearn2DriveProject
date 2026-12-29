@@ -4,526 +4,179 @@
       xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
       xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
       mc:Ignorable="d"
-      d:DesignHeight="700"
+      d:DesignHeight="750"
       d:DesignWidth="1000"
       Title="StudentHomePage"
       FlowDirection="RightToLeft"
-      Background="#0C1729">
+      Background="#0B1320">
+    <!-- רקע נייבי-פחם יוקרתי ועמוק -->
 
     <Page.Resources>
-
-        <!-- צבעים מרכזיים -->
-        <SolidColorBrush x:Key="GoldBrush" Color="#D6B879"/>
-        <SolidColorBrush x:Key="LightGoldBrush" Color="#E9D5A5"/>
-        <SolidColorBrush x:Key="NavyBrush" Color="#101E33"/>
-        <SolidColorBrush x:Key="CardBrush" Color="#F8F7F3"/>
-
-        <!-- כרטיסים מרכזיים -->
-        <Style x:Key="MainCardButton" TargetType="Button">
-
-            <Setter Property="Width" Value="190"/>
-            <Setter Property="Height" Value="125"/>
-            <Setter Property="Margin" Value="12"/>
-            <Setter Property="Background" Value="#F8F7F3"/>
-            <Setter Property="Foreground" Value="#17263C"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-
-                        <Border x:Name="CardBorder"
-                                Background="{TemplateBinding Background}"
-                                CornerRadius="17"
-                                BorderThickness="1"
-                                BorderBrush="#D8C69D">
-
-                            <Border.Effect>
-                                <DropShadowEffect Color="#000000"
-                                                  BlurRadius="17"
-                                                  ShadowDepth="4"
-                                                  Opacity="0.22"/>
-                            </Border.Effect>
-
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
-
-                        </Border>
-
-                        <ControlTemplate.Triggers>
-
-                            <Trigger Property="IsMouseOver" Value="True">
-
-                                <Setter TargetName="CardBorder"
-                                        Property="Background"
-                                        Value="#FFFFFF"/>
-
-                                <Setter TargetName="CardBorder"
-                                        Property="BorderBrush"
-                                        Value="#C6A65D"/>
-
-                                <Setter TargetName="CardBorder"
-                                        Property="BorderThickness"
-                                        Value="2"/>
-
-                                <Setter TargetName="CardBorder"
-                                        Property="RenderTransform">
-                                    <Setter.Value>
-                                        <TranslateTransform Y="-4"/>
-                                    </Setter.Value>
-                                </Setter>
-
-                            </Trigger>
-
-                            <Trigger Property="IsPressed" Value="True">
-
-                                <Setter TargetName="CardBorder"
-                                        Property="Background"
-                                        Value="#EEE9DD"/>
-
-                            </Trigger>
-
-                        </ControlTemplate.Triggers>
-
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-
-        </Style>
-
-
-        <!-- כפתור פרופיל -->
-        <Style x:Key="ProfileButton" TargetType="Button">
-
-            <Setter Property="Width" Value="52"/>
-            <Setter Property="Height" Value="52"/>
-            <Setter Property="Background" Value="#263B55"/>
-            <Setter Property="Foreground" Value="#E8D3A3"/>
-            <Setter Property="BorderBrush" Value="#D6B879"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="Cursor" Value="Hand"/>
-
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-
-                        <Border x:Name="ProfileBorder"
-                                Background="{TemplateBinding Background}"
-                                BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}"
-                                CornerRadius="26">
-
-                            <Border.Effect>
-                                <DropShadowEffect Color="#000000"
-                                                  BlurRadius="12"
-                                                  ShadowDepth="3"
-                                                  Opacity="0.3"/>
-                            </Border.Effect>
-
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
-
-                        </Border>
-
-                        <ControlTemplate.Triggers>
-
-                            <Trigger Property="IsMouseOver" Value="True">
-
-                                <Setter TargetName="ProfileBorder"
-                                        Property="Background"
-                                        Value="#3C5472"/>
-
-                                <Setter TargetName="ProfileBorder"
-                                        Property="BorderBrush"
-                                        Value="#F0D69B"/>
-
-                            </Trigger>
-
-                        </ControlTemplate.Triggers>
-
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-
-        </Style>
-
-
-        <!-- סרגל ניווט תחתון -->
-        <Style x:Key="BottomNavButton" TargetType="Button">
-
+        <!-- סטייל יחיד ופשוט כדי להעלים את הרקע האפור והמכוער של כפתורים רגילים -->
+        <Style x:Key="TransparentButton" TargetType="Button">
             <Setter Property="Background" Value="Transparent"/>
-            <Setter Property="Foreground" Value="#D6B879"/>
             <Setter Property="BorderThickness" Value="0"/>
             <Setter Property="Cursor" Value="Hand"/>
-
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-
-                        <Border x:Name="NavBorder"
-                                Background="{TemplateBinding Background}"
-                                CornerRadius="10"
-                                Padding="22,5">
-
-                            <ContentPresenter
-                                HorizontalAlignment="Center"
-                                VerticalAlignment="Center"/>
-
-                        </Border>
-
-                        <ControlTemplate.Triggers>
-
-                            <Trigger Property="IsMouseOver" Value="True">
-
-                                <Setter TargetName="NavBorder"
-                                        Property="Background"
-                                        Value="#263B55"/>
-
-                                <Setter Property="Foreground"
-                                        Value="#F2DCA9"/>
-
-                            </Trigger>
-
-                        </ControlTemplate.Triggers>
-
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-
         </Style>
-
     </Page.Resources>
 
-
-    <!-- GRID ראשי -->
     <Grid>
-
         <Grid.RowDefinitions>
-            <RowDefinition Height="400"/>
+            <RowDefinition Height="320"/>
+            <!-- אזור התמונה והברכה -->
             <RowDefinition Height="*"/>
-            <RowDefinition Height="65"/>
+            <!-- אזור הכפתורים -->
+            <RowDefinition Height="70"/>
+            <!-- סרגל תחתון -->
         </Grid.RowDefinitions>
 
-
-        <!-- ================= HEADER ================= -->
-
-        <Grid Grid.Row="0" ClipToBounds="True">
+        <!-- ================= HEADER: אזור עליון ================= -->
+        <Grid Grid.Row="0">
 
             <!-- תמונת רקע -->
-            <Image Source="/Images/HomePageStudentAL2.png"
-                   HorizontalAlignment="Stretch" />
+            <Image Source="/Images/HomePageStudentAL2.png" 
+                   Stretch="UniformToFill" 
+                   Opacity="0.35"/>
+            <!-- שקיפות כדי שהזהב והלבן יבלטו -->
 
-            <!-- שכבת הצללה -->
+            <!-- הצללה הדרגתית כדי לחבר את התמונה לרקע של המסך -->
             <Border>
-
                 <Border.Background>
-                    <LinearGradientBrush StartPoint="0,0"
-                                         EndPoint="1,1">
-
-                        <GradientStop Color="#E609172B"
-                                      Offset="0"/>
-
-                        <GradientStop Color="#B5102038"
-                                      Offset="0.55"/>
-
-                        <GradientStop Color="#F20C1729"
-                                      Offset="1"/>
-
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                        <GradientStop Color="#220B1320" Offset="0"/>
+                        <GradientStop Color="#FF0B1320" Offset="1"/>
                     </LinearGradientBrush>
                 </Border.Background>
-
             </Border>
 
-            <!-- קו זהב תחתון -->
-            <Border Height="2"
-                    VerticalAlignment="Bottom"
-                    Background="#C9A96A"
-                    Opacity="0.8"/>
+            <!-- תוכן החלק העליון -->
+            <DockPanel Margin="45">
 
+                <!-- כפתור פרופיל - צד ימין למעלה (בגלל שזה RightToLeft) -->
+                <Button DockPanel.Dock="Top" HorizontalAlignment="Right" Style="{StaticResource TransparentButton}" Click="Profile_Click">
+                    <Border Width="55" Height="55" CornerRadius="30" Background="#16243A" BorderBrush="#D4AF37" BorderThickness="1.5">
+                        <TextBlock Text="&#xE77B;" FontFamily="Segoe MDL2 Assets" Foreground="#D4AF37" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                </Button>
 
-            <Grid Margin="40,22">
+                <!-- טקסט ברכה - מיושר לשמאל (כמו בדוגמה שלך) -->
+                <StackPanel VerticalAlignment="Bottom" HorizontalAlignment="Left" Margin="0,0,0,20">
+                    <TextBlock Text="L E A R N  2  D R I V E" 
+                               Foreground="#D4AF37" 
+                               FontSize="16" 
+                               FontWeight="Bold" 
+                               Margin="0,0,0,10"/>
 
-                <!-- פרופיל בצד שמאל -->
-                <StackPanel HorizontalAlignment="Left"
-                            VerticalAlignment="Top">
+                    <TextBlock Text="המסע שלך מתחיל כאן." 
+                               Foreground="White" 
+                               FontSize="55" 
+                               FontWeight="SemiBold"/>
 
-                    <Button Style="{StaticResource ProfileButton}"
-                            Click="Profile_Click">
-
-                        <TextBlock Text="&#xE77B;"
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="23"/>
-
-                    </Button>
-
-                    <TextBlock Text="פרופיל"
-                               Foreground="#E8D3A3"
-                               FontSize="12"
-                               FontWeight="SemiBold"
-                               HorizontalAlignment="Center"
-                               Margin="0,7,0,0"/>
-
-                </StackPanel>
-
-
-                <!-- ברכה בצד ימין -->
-                <StackPanel HorizontalAlignment="Left"
-                            VerticalAlignment="Center"
-                            Margin="20,0,0,0">
-
-                    <TextBlock Text="Learn2Drive"
-                               Foreground="#D6B879"
-                               FontSize="15"
-                               FontWeight="Bold"
-                               HorizontalAlignment="Left"
-                               Margin="0,0,0,12"/>
-
-                    <TextBlock Text="ברוכים הבאים,"
-                               Foreground="#E8D3A3"
-                               FontSize="20"
-                               FontWeight="Medium"
-                               HorizontalAlignment="Left"/>
-
-                    <TextBlock x:Name="txtGreeting"
-                               Text="צהריים טובים, תלמיד"
-                               Foreground="White"
-                               FontSize="35"
-                               FontWeight="Bold"
-                               HorizontalAlignment="Left"
+                    <TextBlock x:Name="txtGreeting" 
+                               Text="צהריים טובים, תלמיד" 
+                               Foreground="#A0ADBF" 
+                               FontSize="22" 
                                Margin="0,5,0,0"/>
-
-                    <TextBlock Text="ממשיכים בדרך לרישיון הנהיגה שלך"
-                               Foreground="#D5DCE6"
-                               FontSize="15"
-                               HorizontalAlignment="Left"
-                               Margin="0,9,0,0"/>
-
                 </StackPanel>
 
-            </Grid>
-
+            </DockPanel>
         </Grid>
 
 
+        <!-- ================= MAIN CONTENT: אזור הכרטיסיות ================= -->
+        <Grid Grid.Row="1" Margin="40,10,40,20">
 
-        <!-- ================= MAIN CONTENT ================= -->
+            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
 
-        <Grid Grid.Row="1">
+                <!-- כותרת אמצעית -->
+                <TextBlock Text="מה נרצה לעשות היום?" 
+                           Foreground="White" 
+                           FontSize="30" 
+                           FontWeight="SemiBold" 
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="כל הכלים שלך מרוכזים במקום אחד" 
+                           Foreground="#778A9C" 
+                           FontSize="16" 
+                           HorizontalAlignment="Center" 
+                           Margin="0,5,0,40"/>
 
-            <Grid.Background>
-                <LinearGradientBrush StartPoint="0,0"
-                                     EndPoint="0,1">
-
-                    <GradientStop Color="#14243A"
-                                  Offset="0"/>
-
-                    <GradientStop Color="#0C1729"
-                                  Offset="1"/>
-
-                </LinearGradientBrush>
-            </Grid.Background>
-
-
-            <StackPanel VerticalAlignment="Center"
-                        HorizontalAlignment="Center">
-
-                <!-- כותרת -->
-                <TextBlock Text="מה תרצה לעשות היום?"
-                           Foreground="#FFFFFF"
-                           FontSize="25"
-                           FontWeight="Bold"
-                           HorizontalAlignment="Center"
-                           Margin="0,0,0,7"/>
-
-                <TextBlock Text="כל הכלים שלך במקום אחד"
-                           Foreground="#B6A47E"
-                           FontSize="15"
-                           HorizontalAlignment="Center"
-                           Margin="0,0,0,22"/>
-
-
-                <!-- שורה ראשונה -->
-                <UniformGrid Rows="1"
-                             Columns="3"
-                             HorizontalAlignment="Center">
-
+                <!-- שורת כרטיסיות ראשונה -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
 
                     <!-- שיעורים -->
-                    <Button Style="{StaticResource MainCardButton}"
-                            Click="Lessons_Click">
-
-                        <StackPanel>
-
-                            <TextBlock Text="&#xE804;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="35"
-                                       Foreground="#A8894F"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,12"/>
-
-                            <TextBlock Text="שיעורים"
-                                       FontSize="20"
-                                       FontWeight="Bold"
-                                       Foreground="#17263C"
-                                       HorizontalAlignment="Center"/>
-
-                        </StackPanel>
-
+                    <Button Style="{StaticResource TransparentButton}" Click="Lessons_Click" Margin="10,0">
+                        <Border Width="190" Height="140" Background="#111D30" CornerRadius="12" BorderBrush="#1C2D4A" BorderThickness="1">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="&#xE804;" FontFamily="Segoe MDL2 Assets" FontSize="35" Foreground="#D4AF37" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                                <TextBlock Text="השיעורים שלי" FontSize="18" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
                     </Button>
-
 
                     <!-- תשלומים -->
-                    <Button Style="{StaticResource MainCardButton}"
-                            Click="Payments_Click">
-
-                        <StackPanel>
-
-                            <TextBlock Text="&#xE8C7;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="35"
-                                       Foreground="#A8894F"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,12"/>
-
-                            <TextBlock Text="תשלומים"
-                                       FontSize="20"
-                                       FontWeight="Bold"
-                                       Foreground="#17263C"
-                                       HorizontalAlignment="Center"/>
-
-                        </StackPanel>
-
+                    <Button Style="{StaticResource TransparentButton}" Click="Payments_Click" Margin="10,0">
+                        <Border Width="190" Height="140" Background="#111D30" CornerRadius="12" BorderBrush="#1C2D4A" BorderThickness="1">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="&#xE8C7;" FontFamily="Segoe MDL2 Assets" FontSize="35" Foreground="#D4AF37" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                                <TextBlock Text="מצב תשלומים" FontSize="18" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
                     </Button>
-
 
                     <!-- מלווה -->
-                    <Button Style="{StaticResource MainCardButton}"
-                            Click="Escort_Click">
-
-                        <StackPanel>
-
-                            <TextBlock Text="&#xE716;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="35"
-                                       Foreground="#A8894F"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,12"/>
-
-                            <TextBlock Text="מלווה"
-                                       FontSize="20"
-                                       FontWeight="Bold"
-                                       Foreground="#17263C"
-                                       HorizontalAlignment="Center"/>
-
-                        </StackPanel>
-
+                    <Button Style="{StaticResource TransparentButton}" Click="Escort_Click" Margin="10,0">
+                        <Border Width="190" Height="140" Background="#111D30" CornerRadius="12" BorderBrush="#1C2D4A" BorderThickness="1">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="&#xE716;" FontFamily="Segoe MDL2 Assets" FontSize="35" Foreground="#D4AF37" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                                <TextBlock Text="ניהול מלווה" FontSize="18" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
                     </Button>
 
-                </UniformGrid>
+                </StackPanel>
 
-
-
-                <!-- שורה שנייה -->
-                <UniformGrid Rows="1"
-                             Columns="2"
-                             HorizontalAlignment="Center">
-
+                <!-- שורת כרטיסיות שנייה -->
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
 
                     <!-- צ'קליסט -->
-                    <Button Style="{StaticResource MainCardButton}"
-                            Click="Checklist_Click">
-
-                        <StackPanel>
-
-                            <TextBlock Text="&#xE9D5;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="35"
-                                       Foreground="#A8894F"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,12"/>
-
-                            <TextBlock Text="צ'ק ליסט"
-                                       FontSize="20"
-                                       FontWeight="Bold"
-                                       Foreground="#17263C"
-                                       HorizontalAlignment="Center"/>
-
-                        </StackPanel>
-
+                    <Button Style="{StaticResource TransparentButton}" Click="Checklist_Click" Margin="10,0">
+                        <Border Width="190" Height="140" Background="#111D30" CornerRadius="12" BorderBrush="#1C2D4A" BorderThickness="1">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="&#xE9D5;" FontFamily="Segoe MDL2 Assets" FontSize="35" Foreground="#D4AF37" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                                <TextBlock Text="צ'ק ליסט לטסט" FontSize="18" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
                     </Button>
-
 
                     <!-- מורים -->
-                    <Button Style="{StaticResource MainCardButton}"
-                            Click="Teachers_Click">
-
-                        <StackPanel>
-
-                            <TextBlock Text="&#xE8D4;"
-                                       FontFamily="Segoe MDL2 Assets"
-                                       FontSize="35"
-                                       Foreground="#A8894F"
-                                       HorizontalAlignment="Center"
-                                       Margin="0,0,0,12"/>
-
-                            <TextBlock Text="מורים"
-                                       FontSize="20"
-                                       FontWeight="Bold"
-                                       Foreground="#17263C"
-                                       HorizontalAlignment="Center"/>
-
-                        </StackPanel>
-
+                    <Button Style="{StaticResource TransparentButton}" Click="Teachers_Click" Margin="10,0">
+                        <Border Width="190" Height="140" Background="#111D30" CornerRadius="12" BorderBrush="#1C2D4A" BorderThickness="1">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="&#xE8D4;" FontFamily="Segoe MDL2 Assets" FontSize="35" Foreground="#D4AF37" HorizontalAlignment="Center" Margin="0,0,0,15"/>
+                                <TextBlock Text="צוות המורים" FontSize="18" Foreground="White" FontWeight="SemiBold" HorizontalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
                     </Button>
 
-                </UniformGrid>
+                </StackPanel>
 
             </StackPanel>
 
         </Grid>
 
 
+        <!-- ================= BOTTOM NAVIGATION: תפריט תחתון ================= -->
+        <Border Grid.Row="2" Background="#060C14" BorderBrush="#D4AF37" BorderThickness="0,1,0,0">
 
-        <!-- ================= BOTTOM NAVIGATION ================= -->
-
-        <Border Grid.Row="2"
-                Background="#101E33"
-                BorderBrush="#A8894F"
-                BorderThickness="0,1,0,0">
-
-            <Grid>
-
-                <Button Style="{StaticResource BottomNavButton}"
-                        Click="HomeNav_Click"
-                        HorizontalAlignment="Center"
-                        VerticalAlignment="Center"
-                        Width="120">
-
-                    <StackPanel>
-
-                        <TextBlock Text="&#xE80F;"
-                                   FontFamily="Segoe MDL2 Assets"
-                                   FontSize="22"
-                                   HorizontalAlignment="Center"/>
-
-                        <TextBlock Text="בית"
-                                   FontSize="13"
-                                   FontWeight="SemiBold"
-                                   HorizontalAlignment="Center"
-                                   Margin="0,3,0,0"/>
-
-                    </StackPanel>
-
-                </Button>
-
-            </Grid>
+            <Button Style="{StaticResource TransparentButton}" Click="HomeNav_Click" HorizontalAlignment="Center">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="20,0">
+                    <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="22" Foreground="#D4AF37" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <TextBlock Text="מסך הבית" FontSize="16" Foreground="White" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
 
         </Border>
 
     </Grid>
 
 </Page>
-
